@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edge-detector"
+version = "1.0.0"
+description = "OpenCV & MediaPipe 기반 엣지 디텍션 패키지"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "woojinChae-0419", email = "chaewoojin01@gmail.com"},
+]
+keywords = ["edge-detection", "opencv", "mediapipe", "computer-vision"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    "opencv-python>=4.9",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+mediapipe = ["mediapipe>=0.10"]
+dev = ["pytest", "build", "twine"]
+
+[project.scripts]
+edge-detect = "edge_detector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["edge_detector*"]
