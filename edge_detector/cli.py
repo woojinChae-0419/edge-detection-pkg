@@ -1,8 +1,11 @@
 """CLI entry point: edge-detect command"""
 import argparse
+import os
 import sys
 import cv2
 import numpy as np
+
+_HAS_DISPLAY = bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
 
 from . import CannyEdgeDetector, SobelEdgeDetector, LaplacianEdgeDetector, MediaPipeEdgeDetector
 
@@ -46,9 +49,12 @@ def main():
         if args.output:
             cv2.imwrite(args.output, edges)
             print(f"저장됨: {args.output}")
-        cv2.imshow("Edge Detection", edges)
-        cv2.waitKey(0)
-        cv2.destroyAllWindows()
+        if _HAS_DISPLAY:
+            cv2.imshow("Edge Detection", edges)
+            cv2.waitKey(0)
+            cv2.destroyAllWindows()
+        else:
+            print("[알림] 디스플레이 없음 — 결과를 -o 옵션으로 파일 저장하세요.")
     else:
         # 영상/웹캠
         source = int(args.source) if args.source and args.source.isdigit() else 0
